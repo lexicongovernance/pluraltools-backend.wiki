@@ -2,24 +2,24 @@ In this section, we introduce the **plural voting model**, which uses a mechanis
 
 ### The Model 
 
-The idea of the model is to take into account pre-existing relationships among agents in different groups. Imagine there are two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is **attenuated (discounted)**. This attenuation is calculated using the following function: 
+The idea of the model is to take into account pre-existing relationships among agents in different groups. Imagine there are two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (like being friends, work affiliates, or having some shared interests), their vote is **attenuated (discounted)**. This attenuation is calculated using the following function: 
 
 $$
 \large{
 K_{p}(i,h) = \begin{cases}
-\sqrt{c_{i,p}} & \quad \text{if } i \in h \text{ or } &exist;j \in h \text{ such that } |T_i &cap; T_j| \geq 1 \\
-c_{i,p} & \quad \text{otherwise }
+\sqrt{v_{i,p}} & \quad \text{if } i \in h \text{ or } &exist;j \in h \text{ such that } |T_i &cap; T_j| \geq 1 \\
+v_{i,p} & \quad \text{otherwise }
 \end{cases}
 }
 $$
 
-$K_{p}(i,h)$ denotes how much to discount a agent's contribution to project $p$ based on their connections to the other group, where the number of votes of agent $i \in N$ is denoted by $c_{i,p}$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
+$K_{p}(i,h)$ denotes how much to discount a agent's contribution to project $p$ based on their connections to the other group, where the number of votes of agent $i \in N$ is denoted by $v_{i,p}$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
  
 The entire formula of the **plural voting model** that uses **connection-oriented cluster match** can be denoted as follows:
 
 $$
 \large{
-score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}\frac{K(i,h)}{|T_i|}}\sqrt{\sum\limits_{\substack{j \in h}}\frac{K(j,g)}{|T_j|}}}
+score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} v_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}\frac{K(i,h)}{|T_i|}}\sqrt{\sum\limits_{\substack{j \in h}}\frac{K(j,g)}{|T_j|}}}
 }
 $$
 
