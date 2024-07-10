@@ -19,11 +19,11 @@ The entire formula of the **plural voting model** that uses **connection-oriente
 
 $$
 \large{
-score = \sqrt{\sum\limits_{\substack{i \in N}} c_i + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}\frac{K(i,h)}{|T_i|}}\sqrt{\sum\limits_{\substack{j \in h}}\frac{K(j,g)}{|T_i|}}}
+score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}\frac{K(i,h)}{|T_i|}}\sqrt{\sum\limits_{\substack{j \in h}}\frac{K(j,g)}{|T_i|}}}
 }
 $$
 
-The formula consists of two parts. The first part adds up the number of votes of each user for vote item $s$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
+The formula consists of two parts. The first part adds up the number of votes of each user for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
 
 ### Example 
 
