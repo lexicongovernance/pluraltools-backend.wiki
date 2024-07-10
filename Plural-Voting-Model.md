@@ -2,7 +2,7 @@ In this section, we introduce the **plural voting model**, which uses a mechanis
 
 ### The Model 
 
-The idea of the model is to take into account pre-existing relationships among users in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between users in each group are taken into account to discount votes depending on the intensity of relationships. For example, if a user from group `x` is connected to a user in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is *attenuated*, meaning it's reduced. This attenuation is calculated using the following function: 
+The idea of the model is to take into account pre-existing relationships among users in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between users in each group are taken into account to discount votes depending on the intensity of relationships. For example, if a user from group `x` is connected to a user in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is *attenuated (discounted)*. This attenuation is calculated using the following function: 
 
 $$
 \large{
@@ -13,7 +13,7 @@ c_i & \quad \text{otherwise }
 }
 $$
 
-$K(i,h)$ denotes how much to reduce someone's contribution based on their connections to the other group, where the number of votes of agent $i$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
+$K(i,h)$ denotes how much to discount a user's contribution based on their connections to the other group, where the number of votes of user $i$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of user $i$. The first condition says that the number of votes of user $i$ gets square rooted if user $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with user $i$ through some other group.
  
 The formula for **connection-oriented cluster match** iself is denoted as follows:
 
