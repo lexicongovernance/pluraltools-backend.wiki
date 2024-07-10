@@ -41,7 +41,9 @@ Essentially, the $K_{p}(i,h)$ becomes irrelevant when agents cannot be in muulti
 
 Although the concept is intuitive, the mechanics are perhaps not. The following simple example hopefully illustrates the mechanics of the model. There are three agents who all give $4$ votes each to a given project. As a baseline, let's calculate the score using **quadratic voting**, which is simply the sum of the square roots of the votes of each agent (i.e., `2 + 2 + 2 = 6`). Under naïve quadratic voting, the 12 votes from the three agents would be discounted to a total of 6.
 
-However, under **plural voting** the relationships between agents are also taken into account. Let's assume the three agents are part of the following two groups:
+**Strictly one group per agent:** 
+
+Under **plural voting** the relationships between agents are also taken into account. Let's assume the three agents are part of the following two groups:
 
 - group_0: [agent_0, agent_1]
 - group_1: [agent_2]
