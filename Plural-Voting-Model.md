@@ -25,6 +25,15 @@ $$
 
 The formula consists of two parts. The first part adds up the number of votes of each user for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
 
+### Case of only group per user 
+
+$$
+\large{
+score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}\frac{K(i,h)}{|T_i|}}\sqrt{\sum\limits_{\substack{j \in h}}\frac{K(j,g)}{|T_i|}}}
+}
+$$
+
+
 ### Example 
 
 Consider the following example that illustrates the mechanics of the model. There are three agents who all give $4$ votes each to a given project. As a baseline lets calculate the score under **quadratic voting** which is simply the sum of the square root of the votes of each agent (I.e. `6`). However, under **plural voting** relationships between agents are taken into account. Lets assume the three agents are part of the following two groups
