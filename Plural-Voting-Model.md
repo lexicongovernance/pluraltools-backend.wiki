@@ -1,8 +1,8 @@
-In this section, we introduce the **plural voting model**, which uses a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. In simple terms, the property of collusion resistance prevents groups of people from unfairly working together to manipulate the vote. The following description of the model is based on [1].
+In this section, we introduce the **plural voting model**, which uses a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. This means that groups of users cannot unfairly work together to manipulate the vote. The following description of the model is based on [1].
 
 ### The Model 
 
-The idea of the model is to take into account the social connections among people in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, social connections between people in each group are taken into account to discount votes depending on the intensity of relationships. For example, if someone from group `x` is connected to someone in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is *attenuated*, meaning it's reduced. This attenuation is calculated using the following function: 
+The idea of the model is to take into account pre-existing relationships among users in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between users in each group are taken into account to discount votes depending on the intensity of relationships. For example, if someone from group `x` is connected to someone in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is *attenuated*, meaning it's reduced. This attenuation is calculated using the following function: 
 
 $$
 \large{
