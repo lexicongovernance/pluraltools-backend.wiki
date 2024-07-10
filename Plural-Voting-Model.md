@@ -6,7 +6,7 @@ The idea of the model is to take into account pre-existing relationships among a
 
 $$
 \large{
-K(i,h) = \begin{cases}
+K(i,h)_{p} = \begin{cases}
 \sqrt{c_{i,p}} & \quad \text{if } i \in h \text{ or } &exist;j \in h \text{ such that } |T_i &cap; T_j| \geq 1 \\
 c_{i,p} & \quad \text{otherwise }
 \end{cases}
