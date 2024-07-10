@@ -25,7 +25,7 @@ $$
 
 The formula consists of two parts. The first part adds up the number of votes of each user for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
 
-### Case of only group per user 
+**Only one group per user:** 
 
 In the case when each user can only be part in one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
 
