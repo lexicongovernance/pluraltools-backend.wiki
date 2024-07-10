@@ -43,21 +43,26 @@ Although the concept is intuitive, the mechanics are perhaps not. The following 
 
 However, under **plural voting** the relationships between agents are also taken into account. Let's assume the three agents are part of the following two groups:
 
-[tbd]
+- group_0: [agent_0, agent_1]
+- group_1: [agent_2]
 
+Given this information, the first term of the **connection-oriented cluster match** formula is calculated as follows. The first term denotes simply the sum of votes of each agent. As a result the first term equates to **12** (i.e. 4 + 4 + 4). For the second term, we need to sum over all pairs of groups that are not equal to each other. Here it might be good to first look at the result and then look at the individual terms afterwards:
+
+**First Sum:**
+`{'group_0': {'group_1': {'interaction_term1': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation': 4}, 'interaction_term2': {'agent_2': {'vote_attenuation': 4}, 'sum_vote_weight_i': 8.0, 'sqrt_sum_vote_weight_i': 2.8284271247461903, 'sum_vote_weight_j': 4.0, 'sqrt_sum_vote_weight_j': 2.0, 'multiplied_interaction': 5.656854249492381}}
+
+**Second Sum:**
+'group_1': {'group_0': {'interaction_term1': {'agent_2': {'vote_attenuation': 4}, 'interaction_term2': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation_j'}}, 'sum_vote_weight_i': 4.0, 'sqrt_sum_vote_weight_i': 2.0, 'sum_vote_weight_j': 8.0, 'sqrt_sum_vote_weight_j': 2.8284271247461903, 'multiplied_interaction': 5.656854249492381}}}
+`
 
 **Multiple groups per agent**
 
-Things become more complicated when agents can be in multiple groups. [tbd]
+Things become more complicated when agents can be in multiple groups.
 
 - group_0: [agent_0, agent_1]
 - group_1: [agent_1, agent_2] 
 
-As one can see `agent_1` is now in `group_0` and in `group_1`. Given this information, the first term of the **connection-oriented cluster match** formula is calculated as follows: the first double sum requires to sum votes over each group and for each agent within that group. The first agent in `group_0` is `agent 0` who gives $v_0 = 4$ votes and is part of $T_0 = 1$ group. Therefore, $v_0/T_0 = 4$. The second agent (`agent_1`) vote $v_1 = 4$ but is part of two groups, $T_1 = 2$. Therefore, $v_1/T_1 = 2$. Now we return to the first sum and do the same calculation for `group_1`. As a result the first term equates to **12**. Here an overview of all terms to check the calculation: 
-
-`{'group_0': {'agent_0': {'votes': 4, 'num_groups': 1, 'votes/num_groups': 4.0}, 'agent_1': {'votes': 4, 'num_groups': 2, 'votes/num_groups': 2.0}}, 'group_1': {'agent_1': {'votes': 4, 'num_groups': 2, 'votes/num_groups': 2.0}, 'agent_2': {'votes': 4, 'num_groups': 1, 'votes/num_groups': 4.0}}}`
-
-For the second term, we need to sum over all pairs of groups that are not equal to each other. Here it might be good to first look at the result and then look at the individual terms afterwards: 
+As one can see `agent_1` is now in `group_0` and in `group_1`. However, the first term follows the exact same calculation as shown above and therefore equates to **12**.  For the second term, we need to sum over all pairs of groups that are not equal to each other. Here it might be good to first look at the result and then look at the individual terms afterwards: 
 
 **First Sum:**
 `{'group_0': {'group_1': {'interaction_term1': {'agent_0': {'vote_attenuation': 2.0, 'num_groups': 1, 'vote_attenuation/num_groups': 2.0}, 'agent_1': {'vote_attenuation': 2.0, 'num_groups': 2, 'vote_attenuation/num_groups': 1.0}}, 'interaction_term2': {'agent_1': {'vote_attenuation': 2.0, 'num_groups': 2, 'vote_attenuation/num_groups': 1.0}, 'agent_2': {'vote_attenuation': 2.0, 'num_groups': 1, 'vote_attenuation/num_groups': 2.0}}, 'sum_attenuated_votes_term1': 3.0, 'sqrt_sum_attenuated_votes_term1': 1.7320508075688772, 'sum_attenuated_votes_term2': 3.0, 'sqrt_sum_attenuated_votes_term2': 1.7320508075688772, 'multiplied_interaction_terms': 2.9999999999999996}},` 
