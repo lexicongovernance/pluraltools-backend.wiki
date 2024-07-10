@@ -35,6 +35,8 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\subs
 }
 $$
 
+Essentially, the **K(i,h)** becomes irrelevant when users can only belong to one group at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by the relationships among users within the same group.
+
 
 ### Example 
 
