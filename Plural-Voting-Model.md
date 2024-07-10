@@ -1,4 +1,4 @@
-In this section, we introduce the **plural voting model**, which employs a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. In simple terms, collusion resistance means preventing groups of people from unfairly working together to manipulate the system. The following description of the model is based on **[1]**.
+In this section, we introduce the **plural voting model**, which employs a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. In simple terms, the property of collusion resistance prevents groups of people from unfairly working together to manipulate the vote. The following description of the model is based on **[1]**.
 
 ### The Model 
 
