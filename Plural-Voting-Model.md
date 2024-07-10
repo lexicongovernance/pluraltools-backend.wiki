@@ -27,6 +27,8 @@ The formula consists of two parts. The first part adds up the number of votes of
 
 ### Case of only group per user 
 
+In the case when each user can only be part in one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
+
 $$
 \large{
 score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}v_{i,p}}\sqrt{\sum\limits_{\substack{j \in h}}v_{i,p}}}
