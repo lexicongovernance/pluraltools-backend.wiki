@@ -31,7 +31,7 @@ In the case when each user can only be part in one group, for example because th
 
 $$
 \large{
-score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}v_{i,p}}\sqrt{\sum\limits_{\substack{j \in h}}v_{i,p}}}
+score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\substack{g \in G}}\sum\limits_{\substack{h &ne; g}}\sqrt{\sum\limits_{\substack{i \in g}}v_{i,p}}\sqrt{\sum\limits_{\substack{j \in h}}v_{j,p}}}
 }
 $$
 
