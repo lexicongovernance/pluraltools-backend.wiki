@@ -1,8 +1,8 @@
-In this section, we introduce the **plural voting model**, which uses a mechanism known as **connection-oriented cluster match** to ensure that groups of people cannot collude to manipulate a vote. The following description of the model is based on [1].
+This page introduces the **plural voting model** currently used by Lexicon's plural voting tool, which uses a mechanism known as **connection-oriented cluster match** which aims to prevent groups of voters with pre-existing relationships from colluding to manipulate a vote. The following model description and definition of collusion is based on the [2022 paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507) by Miller et al. [1].
 
 ### The Model 
 
-The idea of the model is to take into account pre-existing relationships among agents in different groups. Imagine there are two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (like being friends, work affiliates, or having some shared interests), their vote is **attenuated (discounted)**. This attenuation is calculated using the following function: 
+The model aims to take into account pre-existing relationships among voting agents. Imagine there are two groups, let's call them `x` and `y`. Instead of simply adding up the votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of the relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (e.g., they are work affiliates, or have shared financial interests), their vote is **attenuated (discounted)**. This attenuation is calculated using the following function: 
 
 $$
 \large{
@@ -23,11 +23,11 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} v_{i, p} + \sum\limits_{\subs
 }
 $$
 
-The formula consists of two parts. The first part adds up the number of votes of each agent for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing agent relationships. Therefore, its harder to collude for agents with known pre-existing relationships. 
+The formula consists of two parts. The first part adds up the number of votes of each agent for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing agent relationships. Therefore, it's harder to collude for agents with known pre-existing relationships. 
 
-**Only one group per agent:** 
+**Strictly one group per agent:** 
 
-In the case when each agent can only be part in one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
+In the case when each agent can only be part of one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
 
 $$
 \large{
@@ -35,17 +35,25 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} v_{i, p} + \sum\limits_{\subs
 }
 $$
 
-Essentially, the $K_{p}(i,h)$ becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by within group relationships simply defined by agents being in the same group.
-
+Essentially, the $K_{p}(i,h)$ becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by within-group relationships simply defined by agents being in the same group.
 
 ### Example 
 
-Consider the following example that illustrates the mechanics of the model. There are three agents who all give $4$ votes each to a given project. As a baseline lets calculate the score under **quadratic voting** which is simply the sum of the square root of the votes of each agent (I.e. `6`). However, under **plural voting** relationships between agents are taken into account. Lets assume the three agents are part of the following two groups
+Although the concept is intuitive, the mechanics are perhaps not. The following simple example hopefully illustrates the mechanics of the model. There are three agents who all give $4$ votes each to a given project. As a baseline, let's calculate the score using **quadratic voting**, which is simply the sum of the square roots of the votes of each agent (i.e., `2 + 2 + 2 = 6`). Under naïve quadratic voting, the 12 votes from the three agents would be discounted to a total of 6.
+
+However, under **plural voting** the relationships between agents are also taken into account. Let's assume the three agents are part of the following two groups:
+
+[tbd]
+
+
+**Multiple groups per agent**
+
+Things become more complicated when agents can be in multiple groups. [tbd]
 
 - group_0: [agent_0, agent_1]
 - group_1: [agent_1, agent_2] 
 
-As one can see `agent_1` is in `group_0` and in `group_1`. Given this information the first term of the **connection-oriented cluster match** formula gets calculated as follows. The first double sum requires to sum votes over each group and for each agent within that group. The first agent of `group_0` is `agent 0` who gives $v_0 = 4$ votes and is part of $T_0 = 1$ group. Therefore, $v_0/T_0 = 4$. The second agent (`agent_1`) vote $v_1 = 4$ but is part of two groups $T_1 = 2$. Therefore, $v_1/T_1 = 2$. Now one has to go back to the first sum and do the same calculation for `group_1`. As a result the first term equates to **12**. Here an overview of all terms to check the calculation: 
+As one can see `agent_1` is now in `group_0` and in `group_1`. Given this information, the first term of the **connection-oriented cluster match** formula is calculated as follows: the first double sum requires to sum votes over each group and for each agent within that group. The first agent in `group_0` is `agent 0` who gives $v_0 = 4$ votes and is part of $T_0 = 1$ group. Therefore, $v_0/T_0 = 4$. The second agent (`agent_1`) vote $v_1 = 4$ but is part of two groups, $T_1 = 2$. Therefore, $v_1/T_1 = 2$. Now we return to the first sum and do the same calculation for `group_1`. As a result the first term equates to **12**. Here an overview of all terms to check the calculation: 
 
 `{'group_0': {'agent_0': {'votes': 4, 'num_groups': 1, 'votes/num_groups': 4.0}, 'agent_1': {'votes': 4, 'num_groups': 2, 'votes/num_groups': 2.0}}, 'group_1': {'agent_1': {'votes': 4, 'num_groups': 2, 'votes/num_groups': 2.0}, 'agent_2': {'votes': 4, 'num_groups': 1, 'votes/num_groups': 4.0}}}`
 
@@ -61,7 +69,9 @@ First, we must sum over each group and for each group over all other groups. In 
 
 **Adding terms and taking the square root:**
 
-Now we need to add the terms that we calculated. The first term of the formula **12** plus the second term **5.99 (2.999 + 2.999)** which equates to **17.99**. The last step is to take the square root of the terms to get the final plurality score of **4.24**. Note that the plurality score is lower than the score under quadratic voting (i.e. **6**) due to the fact that connection oriented cluster match discounts vote contributions given the intensity of relationships between agents.
+Now we need to add the terms that we calculated. The first term of the formula **12** plus the second term **5.99 (2.999 + 2.999)** which equates to **17.99**. The last step is to take the square root of all terms to get the final plurality score of **4.24**. Note that the plurality score is lower than the score under quadratic voting (i.e., **6**) due to the fact that connection oriented cluster match discounts vote contributions given the intensity of relationships between agents.
+
+
 
 ### References 
 [1] [Miller, J., Weyl, E. G., & Erichsen, L. (2022). Beyond Collusion Resistance: Leveraging Social Information for Plural Funding and Voting. Available at SSRN 4311507.](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507)
