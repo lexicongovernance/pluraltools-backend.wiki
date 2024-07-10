@@ -23,7 +23,7 @@ score = \sqrt{\sum\limits_{\substack{i \in N}} c_i + \sum\limits_{\substack{g \i
 }
 $$
 
-The formula consists of two parts. The firstpart is to add up the number of votes of each group. The second term calculates the interactions between pairs of groups, but with votes adjusted based on their connections. The key point here is that this mechanism tries to make collusion harder by making it less beneficial for people to team up with others from opposing groups.
+The formula consists of two parts. The first part adds up the number of votes of each user for vote item $s$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
 
 ### Example 
 
