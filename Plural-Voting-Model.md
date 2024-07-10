@@ -1,8 +1,8 @@
-In this section, we introduce the **plural voting model**, which uses a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. This means that groups of users cannot unfairly work together to manipulate the vote. The following description of the model is based on [1].
+In this section, we introduce the **plural voting model**, which uses a mechanism known as **connection-oriented cluster match** to enhance the vote's resistance to collusion. This means that groups of people cannot unfairly work together to manipulate the vote. The following description of the model is based on [1].
 
 ### The Model 
 
-The idea of the model is to take into account pre-existing relationships among users in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between users in each group are taken into account to discount votes depending on the intensity of relationships. For example, if a user from group `x` is connected to a user in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is **attenuated (discounted)**. This attenuation is calculated using the following function: 
+The idea of the model is to take into account pre-existing relationships among agents in different groups. Imagine you have two groups, let's call them `x` and `y`. Instead of simple adding up votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (like being friends, work affiliates, or having some shared interests), their contribution is **attenuated (discounted)**. This attenuation is calculated using the following function: 
 
 $$
 \large{
@@ -13,7 +13,7 @@ c_i & \quad \text{otherwise }
 }
 $$
 
-$K(i,h)$ denotes how much to discount a user's contribution based on their connections to the other group, where the number of votes of user $i \in N$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of user $i$. The first condition says that the number of votes of user $i$ gets square rooted if user $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with user $i$ through some other group.
+$K(i,h)$ denotes how much to discount a agent's contribution based on their connections to the other group, where the number of votes of agent $i \in N$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
  
 The entire formula of the **plural voting model** that uses **connection-oriented cluster match** can be denoted as follows:
 
@@ -23,11 +23,11 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\subs
 }
 $$
 
-The formula consists of two parts. The first part adds up the number of votes of each user for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing user relationships. Therefore, its harder to collude for users with known pre-existing relationships. 
+The formula consists of two parts. The first part adds up the number of votes of each agent for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing agent relationships. Therefore, its harder to collude for agents with known pre-existing relationships. 
 
-**Only one group per user:** 
+**Only one group per agent:** 
 
-In the case when each user can only be part in one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
+In the case when each agent can only be part in one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
 
 $$
 \large{
@@ -35,7 +35,7 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\subs
 }
 $$
 
-Essentially, the **K(i,h)** becomes irrelevant when users can only belong to one group at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by the relationships among users within the same group.
+Essentially, the **K(i,h)** becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by the relationships defined by agents who are in the same group.
 
 
 ### Example 
