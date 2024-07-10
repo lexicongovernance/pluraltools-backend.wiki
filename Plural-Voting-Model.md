@@ -13,7 +13,7 @@ c_{i,p} & \quad \text{otherwise }
 }
 $$
 
-$K(i,h)$ denotes how much to discount a agent's contribution based on their connections to the other group, where the number of votes of agent $i \in N$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
+$K_{p}(i,h)$ denotes how much to discount a agent's contribution to project $p$ based on their connections to the other group, where the number of votes of agent $i \in N$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of agent $i$. The first condition says that the number of votes of agent $i$ gets square rooted if agent $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with agent $i$ through some other group.
  
 The entire formula of the **plural voting model** that uses **connection-oriented cluster match** can be denoted as follows:
 
