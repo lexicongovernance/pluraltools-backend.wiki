@@ -53,8 +53,12 @@ Given this information, the first term of the **connection-oriented cluster matc
 **First Sum:**
 `{'group_0': {'group_1': {'interaction_term1': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation': 4}, 'interaction_term2': {'agent_2': {'vote_attenuation': 4}, 'sum_attenuated_votes_term1': 8.0, 'sqrt_sum_attenuated_votes_term1': 2.8284271247461903, 'sum_attenuated_votes_term2': 4.0, 'sqrt_sum_attenuated_votes_term2': 2.0, 'multiplied_interaction': 5.656854249492381}}`
 
+First, we must sum over each group and for each group over all other groups. In this example this is straight forward as, for example, the only other group than `group_0` is `group_1`. So lets start with `group_0` where the other group is `group_1`. The only thing that needs to be done here is solving the sums correctly as not **vote annutations** must be considered as there exist no intra-group relationships between agents. Second, we must sum the votes for each interaction term, square roote them individualy, and then multiply them. The result is **5.656854249492381**. Now we can go back to the beginning of the formula and do the calculation for `group_1` (i.e. the second and last element of $G$):     
+
 **Second Sum:**
 `{'group_1': {'group_0': {'interaction_term1': {'agent_2': {'vote_attenuation': 4}, 'interaction_term2': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation'}}, 'sum_attenuated_votes_term1': 4.0, 'sqrt_sum_attenuated_votes_term1': 2.0, 'sum_attenuated_votes_term2': 8.0, 'sqrt_sum_attenuated_votes_term2': 2.8284271247461903, 'multiplied_interaction': 5.656854249492381}}`
+
+Now we need to add the terms that we calculated. The first term of the formula **12** plus the second term **11.312 (5.656 + 5.656)** which equates to **23.312**. The last step is to take the square root of all terms to get the final plurality score of **4.828**. Note that the plurality score is lower than the score under quadratic voting (i.e., **6**) due to the fact that connection oriented cluster match discounts vote contributions given the intensity of relationships between agents.
 
 **Multiple groups per agent**
 
