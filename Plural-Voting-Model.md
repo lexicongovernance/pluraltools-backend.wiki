@@ -51,5 +51,5 @@ First, we must sum over each group and for each group over all other groups. In 
 Now we need to add the terms that we calculated. The first term of the formula **12** plus the second term **5.99 (2.999 + 2.999)** which equates to **17.99**. The last step is to take the square root of the terms to get the final plurality score of **4.24**. Note that the plurality score is lower than the score under quadratic voting due to the fact that connection oriented cluster match discounts contributions given the intensity of relationships between agents.
 
 ### References 
-[1] Miller, J., Weyl, E. G., & Erichsen, L. (2022). Beyond Collusion Resistance: Leveraging Social Information for Plural Funding and Voting. Available at SSRN 4311507.
+[1] [Miller, J., Weyl, E. G., & Erichsen, L. (2022). Beyond Collusion Resistance: Leveraging Social Information for Plural Funding and Voting. Available at SSRN 4311507.](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507)
 
