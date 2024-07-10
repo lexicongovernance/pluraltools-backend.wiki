@@ -35,7 +35,7 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} c_{i, p} + \sum\limits_{\subs
 }
 $$
 
-Essentially, the **K(i,h)** becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by the relationships defined by agents who are in the same group.
+Essentially, the **K(i,h)** becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by within group relationships simply defined by agents being in the same group.
 
 
 ### Example 
