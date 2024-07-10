@@ -15,7 +15,7 @@ $$
 
 $K(i,h)$ denotes how much to discount a user's contribution based on their connections to the other group, where the number of votes of user $i$ is denoted by $c_i$. Furthermore, $T_i$ counts the number of groups of user $i$. The first condition says that the number of votes of user $i$ gets square rooted if user $i$ is part of the group $h$ itself or if some member of $h$ has a relationship with user $i$ through some other group.
  
-The entire formula of the **plural voting model** that uses **connection-oriented cluster match** is denoted as follows:
+The entire formula of the **plural voting model** that uses **connection-oriented cluster match** ca be denoted as follows:
 
 $$
 \large{
