@@ -49,11 +49,10 @@ However, under **plural voting** the relationships between agents are also taken
 Given this information, the first term of the **connection-oriented cluster match** formula is calculated as follows. The first term denotes simply the sum of votes of each agent. As a result the first term equates to **12** (i.e. 4 + 4 + 4). For the second term, we need to sum over all pairs of groups that are not equal to each other. Here it might be good to first look at the result and then look at the individual terms afterwards:
 
 **First Sum:**
-`{'group_0': {'group_1': {'interaction_term1': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation': 4}, 'interaction_term2': {'agent_2': {'vote_attenuation': 4}, 'sum_vote_weight_i': 8.0, 'sqrt_sum_vote_weight_i': 2.8284271247461903, 'sum_vote_weight_j': 4.0, 'sqrt_sum_vote_weight_j': 2.0, 'multiplied_interaction': 5.656854249492381}}
+`{'group_0': {'group_1': {'interaction_term1': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation': 4}, 'interaction_term2': {'agent_2': {'vote_attenuation': 4}, 'sum_vote_weight_i': 8.0, 'sqrt_sum_vote_weight_i': 2.8284271247461903, 'sum_vote_weight_j': 4.0, 'sqrt_sum_vote_weight_j': 2.0, 'multiplied_interaction': 5.656854249492381}}`
 
 **Second Sum:**
-'group_1': {'group_0': {'interaction_term1': {'agent_2': {'vote_attenuation': 4}, 'interaction_term2': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation_j'}}, 'sum_vote_weight_i': 4.0, 'sqrt_sum_vote_weight_i': 2.0, 'sum_vote_weight_j': 8.0, 'sqrt_sum_vote_weight_j': 2.8284271247461903, 'multiplied_interaction': 5.656854249492381}}}
-`
+`{'group_1': {'group_0': {'interaction_term1': {'agent_2': {'vote_attenuation': 4}, 'interaction_term2': {'agent_0': {'vote_attenuation': 4}, 'agent_1': {'vote_attenuation_j'}}, 'sum_vote_weight_i': 4.0, 'sqrt_sum_vote_weight_i': 2.0, 'sum_vote_weight_j': 8.0, 'sqrt_sum_vote_weight_j': 2.8284271247461903, 'multiplied_interaction': 5.656854249492381}}`
 
 **Multiple groups per agent**
 
