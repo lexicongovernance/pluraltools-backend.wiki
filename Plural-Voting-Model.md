@@ -18,9 +18,9 @@ Consider the following hypothetical vote distributions of `5` participants that 
 
 One can see that in terms of raw votes received Option 1 with `12` received votes clearly dominates Option 2 that received only `7` votes. Furthermore, Option 1 dominates Option 2 using the classic quadratic voting model. The quadratic score of Option 1 equals `6` ($\sqrt{4} + \sqrt{4} +\sqrt{4})$ while the quadratic score of Option 2 equals `5.828`. Seems like a fair voting outcome. However, what if we told you that `Voter 1`, `Voter 2`, and `Voter 3` know each other, for example, through work and decided privately to allocate more votes to Option 1 then Option 2. `Voter 4` and `Voter 5` don not know each other. This results in the following group distribution: 
 
-- `Group 1`: `Voter 1`, `Voter 2`, `Voter 3`
-- `Group 2`: `Voter 4`
-- `Group 3`: `Voter 5`
+- **Group 1:** `Voter 1`, `Voter 2`, `Voter 3`
+- **Group 2:** `Voter 4`
+- **Group 3:** `Voter 5`
 
 
 ### The Model 
