@@ -1,4 +1,4 @@
-This page introduces the **plural voting model** currently used by Lexicon's plural voting tool, which uses a mechanism known as **connection-oriented cluster match (COCM)** which aims to prevent groups of voters with pre-existing relationships from colluding to manipulate a vote. 
+This page introduces the **plural voting model** currently used by Lexicon's plural voting tool, which uses a mechanism known as **connection-oriented cluster match (COCM)** which aims to prevent groups of voters with pre-existing relationships from colluding to manipulate a vote (see [2022 paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507) by Miller et al. [1]) 
 
 ### What issues does plural voting address? 
 
@@ -25,8 +25,6 @@ One can see that in terms of raw votes received Option 1 with `12` received vote
 The plural voting model takes these pre-existing user relationships into account in the calcualtion of the voting outcome. Before going into the details of the model mechanics, lets have a look at the result first. The plurality score of Option 1 is `3.464` while the plurality score of Option 2 is `4.56`. Therfore, the plurality score favours Option 2 even though it scores better on the traditional metrics. The plurality score punishes collusion by voters of `Group 1` by discounting their influence on the vote outcomes. In other words, the plurality score favours votes spread accross distinct groups. 
 
 ## The Model 
-
-The following model description and definition of collusion is based on the [2022 paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507) by Miller et al. [1].
 
 The model aims to take into account pre-existing relationships among voting agents. Imagine there are two groups, let's call them `x` and `y`. Instead of simply adding up the votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of the relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (e.g., they are work affiliates, or have shared financial interests), their vote is **attenuated (discounted)**. This attenuation is calculated using the following function: 
 
