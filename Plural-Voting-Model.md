@@ -16,7 +16,7 @@ Consider the following hypothetical vote distributions of `5` participants that 
 | Voter 4 |     0    |     2    |
 | Voter 5 |     0    |     2    |
 
-One can see that
+One can see that in terms of raw votes received Option 1 with `12` received votes clearly dominates Option 2 that received only `7` votes. Furthermore, Option 1 dominates Option 2 using the classic quadratic voting model. The quadratic score of Option 1 equals `6` ($\sqrt{4} + \sqrt{4} +\sqrt{4})$ while the quadratic score of Option 2 equals `5.828`.  
 
 
 ### The Model 
