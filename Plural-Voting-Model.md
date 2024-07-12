@@ -1,4 +1,4 @@
-This page introduces the **plural voting model** currently used by Lexicon's plural voting tool, which uses a mechanism known as **connection-oriented cluster match (COCM)** which aims to prevent groups of voters with pre-existing relationships from colluding to manipulate a vote (see [Miller et al. 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507) [1].
+This page introduces the **plural voting model** currently used by Lexicon's plural voting tool, which uses a mechanism known as **connection-oriented cluster match (COCM)** which aims to prevent groups of voters with pre-existing relationships from colluding to manipulate a vote (see [Miller et al. 2022](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507)) [1].
 
 ### What issues does plural voting address? 
 
