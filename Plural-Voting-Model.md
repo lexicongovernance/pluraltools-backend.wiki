@@ -63,11 +63,11 @@ $$
 
 Essentially, the $K_{p}(i,h)$ becomes irrelevant when agents cannot be in muultiple groups at a time, as there are no inter-group relationships. In this scenario, the calculations are influenced solely by within-group relationships simply defined by agents being in the same group.
 
-### Example 
+### Examples 
 
 Although the concept is intuitive, the mechanics are perhaps not. The following simple example hopefully illustrates the mechanics of the model. There are three agents who all give $4$ votes each to a given project. As a baseline, let's calculate the score using **quadratic voting**, which is simply the sum of the square roots of the votes of each agent (i.e., `2 + 2 + 2 = 6`). Under naïve quadratic voting, the 12 votes from the three agents would be discounted to a total of 6.
 
-**Strictly one group per agent:** 
+#### Strictly one group per agent 
 
 Under **plural voting** the relationships between agents are also taken into account. Let's assume the three agents are part of the following two groups:
 
@@ -86,7 +86,7 @@ First, we must sum over each group and for each group over all other groups. In 
 
 Now we need to add the terms that we calculated. The first term of the formula **12** plus the second term **11.312 (5.656 + 5.656)** which equates to **23.312**. The last step is to take the square root of all terms to get the final plurality score of **4.828**. Note that the plurality score is lower than the score under quadratic voting (i.e., **6**) due to the fact that connection oriented cluster match discounts vote contributions given the intensity of relationships between agents.
 
-**Multiple groups per agent**
+#### Multiple groups per agent
 
 Things become more complicated when agents can be in multiple groups.
 
