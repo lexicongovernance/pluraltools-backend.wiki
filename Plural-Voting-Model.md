@@ -22,6 +22,8 @@ One can see that in terms of raw votes received Option 1 with `12` received vote
 - **Group 2:** `Voter 4`
 - **Group 3:** `Voter 5`
 
+The plural voting model takes these pre-existing user relationships into account in the calcualtion of the voting outcome. Before going into the details of how the model calculates it lets have a look at the result first. The plurality score of Option 1 is `3.464` while the plurality score of Option 2 is `4.56`. Therfore, the plurality score favours Option 2 even though it scores better on the traditional metrics. The plurality score punishes collusion by voters of `Group 1` by discounting their influence. In other words, the plurality score favours a wider spread vote distribution. 
+
 
 ### The Model 
 
