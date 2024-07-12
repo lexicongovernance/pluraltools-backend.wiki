@@ -49,11 +49,7 @@ score_{p} = \sqrt{\sum\limits_{\substack{i \in N}} v_{i, p} + \sum\limits_{\subs
 }
 $$
 
-The formula consists of two parts. The first part adds up the number of votes of each agent for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing agent relationships. Therefore, it's harder to collude for agents with known pre-existing relationships. 
-
-**Strictly one group per agent:** 
-
-In the case when each agent can only be part of one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
+The formula consists of two parts. The first part adds up the number of votes of each agent for project $p$. The second term calculates the interactions between pairs of groups, but with votes discounted based on pre-existing agent relationships. Therefore, it's harder to collude for agents with known pre-existing relationships. In the case when each agent can only be part of one group, for example because the implementer of the underlying vote enforces it, the model simplifies to the following:
 
 $$
 \large{
