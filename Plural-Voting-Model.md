@@ -2,11 +2,11 @@ This page introduces the **plural voting model** currently used by Lexicon's plu
 
 ### What issues does plural voting address? 
 
-Linear voting mechanisms allocate votes directly in proportion to the number each participant holds which is often measured as the number of a specific tokens held in a wallet. Often this results in participants with disproportionally many tokens having an undesirable control over the voting outcome. A challenge that Quadratic Voting (QV) addresses by mitigating these imbalances, but as a trade-off indroduces varius sybil issues. For example, the incentive to split token balances between multiple accounts. The connection-oriented cluster match (COCM) enhances voting mechanisms by leveraging information about pre-existing relationships among voters, such as professional affiliations. This approach favors voting outcomes where votes are cast by people from various backgrounds, ensuring diverse perspectives are represented and preventing dominance by a single participant or group.
+Linear voting mechanisms allocate votes directly in proportion to the number each participant holds which is often measured as the number of a specific token held in a wallet. Often this results in participants with disproportionally many tokens having an undesirable control over the voting outcome. A challenge that Quadratic Voting (QV) addresses by mitigating these imbalances, but as a trade-off indroduces varius sybil issues. For example, the incentive to split token balances between multiple accounts. COCM enhances voting mechanisms by leveraging information about pre-existing relationships among voters, such as professional affiliations. This approach favors voting outcomes where votes are cast by people from various backgrounds, ensuring diverse perspectives are represented and preventing dominance by a single participant or group.
 
 ### Example 
 
-Consider the following hypothetical vote distributions of `5` participants that vote on two vote options (`Option 1` and `Option 2`):
+Consider the following hypothetical vote distributions of `5` participants that vote on two distinct options (`Option 1` and `Option 2`):
 
 |         | Option 1 | Option 2 |
 |---------|----------|----------|
@@ -16,13 +16,13 @@ Consider the following hypothetical vote distributions of `5` participants that 
 | Voter 4 |     0    |     2    |
 | Voter 5 |     0    |     2    |
 
-One can see that in terms of raw votes received Option 1 with `12` received votes clearly dominates Option 2 that received only `7` votes. Furthermore, Option 1 dominates Option 2 using the classic quadratic voting model. The quadratic score of Option 1 equals `6` ($\sqrt{4} + \sqrt{4} +\sqrt{4})$ while the quadratic score of Option 2 equals `5.828`. Seems like a fair voting outcome. However, what if we told you that `Voter 1`, `Voter 2`, and `Voter 3` know each other, for example, through work and decided privately to allocate more votes to Option 1 then Option 2. `Voter 4` and `Voter 5` don not know each other. This results in the following group distribution: 
+One can see that in terms of raw votes received Option 1 with `12` received votes clearly dominates Option 2 that received only `7` votes. Furthermore, Option 1 dominates Option 2 using the classic quadratic voting model. The quadratic score of Option 1 equals `6` ($\sqrt{4} + \sqrt{4} +\sqrt{4})$ while the quadratic score of Option 2 equals `5.828`. Seems like a fair voting outcome. However, what if we told you that `Voter 1`, `Voter 2`, and `Voter 3` know each other, for example, through their workplace and decided privately to allocate more votes to Option 1 then Option 2. `Voter 4` and `Voter 5` don not know each other. This results in the following group distribution: 
 
 - **Group 1:** `Voter 1`, `Voter 2`, `Voter 3`
 - **Group 2:** `Voter 4`
 - **Group 3:** `Voter 5`
 
-The plural voting model takes these pre-existing user relationships into account in the calcualtion of the voting outcome. Before going into the details of how the model calculates it lets have a look at the result first. The plurality score of Option 1 is `3.464` while the plurality score of Option 2 is `4.56`. Therfore, the plurality score favours Option 2 even though it scores better on the traditional metrics. The plurality score punishes collusion by voters of `Group 1` by discounting their influence on the vote outcomes. In other words, the plurality score favours votes spread accross distinct groups. 
+The plural voting model takes these pre-existing user relationships into account in the calcualtion of the voting outcome. Before going into the details of the model mechanics, lets have a look at the result first. The plurality score of Option 1 is `3.464` while the plurality score of Option 2 is `4.56`. Therfore, the plurality score favours Option 2 even though it scores better on the traditional metrics. The plurality score punishes collusion by voters of `Group 1` by discounting their influence on the vote outcomes. In other words, the plurality score favours votes spread accross distinct groups. 
 
 ## The Model 
 
