@@ -4,6 +4,19 @@ This page introduces the **plural voting model** currently used by Lexicon's plu
 
 Linear voting mechanisms allocate votes directly in proportion to the number each participant holds which is often measured as the number of a specific tokens held in a wallet. Often this results in participants with disproportionally many tokens having an undesirable control over the voting outcome. A challenge that Quadratic Voting (QV) addresses by mitigating these imbalances, but as a trade-off indroduces varius sybil issues. For example, the incentive to split token balances between multiple accounts. The connection-oriented cluster match (COCM) enhances voting mechanisms by leveraging information about pre-existing relationships among voters, such as professional affiliations. This approach favors voting outcomes where votes are cast by people from various backgrounds, ensuring diverse perspectives are represented and preventing dominance by a single participant or group.
 
+### Example 
+
+Consider the following hypothetical vote distributions of `5` participants that vote on two vote options (`Option 1` and `Option 2`):
+
+|         | Option 1 | Option 2 |
+|---------|----------|----------|
+| Voter 1 |          |          |
+| Voter 2 |          |          |
+| Voter 3 |          |          |
+| Voter 4 |          |          |
+| Voter 5 |          |          |
+
+
 ### The Model 
 
 The following model description and definition of collusion is based on the [2022 paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4311507) by Miller et al. [1].
