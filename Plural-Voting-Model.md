@@ -26,6 +26,8 @@ The plural voting model takes these pre-existing user relationships into account
 
 ## The Model 
 
+The following description and definition of the model is based on [1].
+
 The model aims to take into account pre-existing relationships among voting agents. Imagine there are two groups, let's call them `x` and `y`. Instead of simply adding up the votes from each group, pre-existing relationships between agents in each group are taken into account to discount votes depending on the intensity of the relationships. For example, if an agent from group `x` is connected to an agent in group `y` in some way (e.g., they are work affiliates, or have shared financial interests), their vote is **attenuated (discounted)**. This attenuation is calculated using the following function: 
 
 $$
