@@ -10,11 +10,13 @@ Consider the following hypothetical vote distributions of `5` participants that 
 
 |         | Option 1 | Option 2 |
 |---------|----------|----------|
-| Voter 1 |          |          |
-| Voter 2 |          |          |
-| Voter 3 |          |          |
-| Voter 4 |          |          |
-| Voter 5 |          |          |
+| Voter 1 |     4    |     1    |
+| Voter 2 |     4    |     1    |
+| Voter 3 |     4    |     1    |
+| Voter 4 |     0    |     2    |
+| Voter 5 |     0    |     2    |
+
+One can see that
 
 
 ### The Model 
